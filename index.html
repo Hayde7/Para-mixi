@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>𝑃𝑎𝑟𝑎 Mi Niña ❤️</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+ background:linear-gradient(135deg,#ffd6eb,#ffc2e2,#ffadd8);
+ overflow-x:hidden;
+ overflow-y:auto;
+ min-height:100vh;
+}
+.screen{
+ position:relative;
+ width:100%;
+ min-height:100vh;
+ display:none;
+ justify-content:center;
+ align-items:flex-start;
+ text-align:center;
+ padding:30px;
+ overflow-y:auto;
+ opacity:0;
+ transition:opacity 0.5s ease;
+}
+
+
+.screen.active{
+ display:flex;
+ opacity:1;
+}
+
+
+.card{
+ background:#ffc1dd;
+ border:1px solid rgba(255,255,255,0.6);
+ padding:40px;
+ border-radius:28px;
+ box-shadow:
+ 0 10px 30px rgba(255,20,147,0.15),
+ inset 0 1px 0 rgba(255,255,255,0.6);
+ max-width:700px;
+ width:100%;
+ backdrop-filter:blur(6px);
+ transition:.3s;
+
+ margin:auto;
+ margin-top:40px;
+ margin-bottom:40px;
+}
+
+.card:hover{transform:translateY(-3px) scale(1.01)}
+img{
+ max-width:100%;
+ height:auto;
+ border-radius:18px;
+ margin:15px auto 0 auto;
+ box-shadow:0 8px 20px rgba(0,0,0,0.15);
+ display:block;
+}
+h1,h2{color:#c2187a;margin-bottom:20px;font-weight:600}
+p{color:#333;font-size:17px}
+button{
+ background:linear-gradient(180deg,#8dffb8,#4be37c);
+ color:white;
+ border:none;
+ padding:25px 28px;
+ border-radius:30px;
+ font-size:16px;
+ cursor:pointer;
+ transition:.25s;
+ margin:20px auto 0 auto;
+ display:block;
+ box-shadow:0 4px 12px rgba(255,20,147,0.3);
+}
+button:hover{transform:scale(1.08);box-shadow:0 12px 25px rgba(255,20,147,.45)}
+button:active{transform:scale(0.96)}
+.gray{
+ background:linear-gradient(180deg,#e0e0e0,#cfcfcf);
+ color:#555;
+ box-shadow:
+ 0 8px 18px rgba(0,0,0,.15),
+ inset 0 1px 0 rgba(255,255,255,.7);
+}
+.memories{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:15px;
+ margin-top:20px;
+}
+.memory{
+ position:relative;
+ background:#fff;
+ padding:12px;
+ border-radius:6px;
+ box-shadow:
+ 0 10px 25px rgba(0,0,0,0.25),
+ 0 0 0 1px rgba(0,0,0,0.05);
+ border:none;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ overflow:hidden;
+}
+.memory img{
+ border-radius:2px;
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ border-radius:18px;
+ box-shadow:none;
+ margin:0;
+}
+.heart{
+ position:absolute;
+ font-size:20px;
+ color:rgba(255,0,100,0.35);
+ animation:float linear infinite;
+}
+@keyframes float{
+ from{transform:translateY(100vh);opacity:0}
+ 20%{opacity:1}
+ to{transform:translateY(-10vh);opacity:0}
+}
+#final{
+ background: radial-gradient(circle at 70% 20%, #0d2a6b 0%, #05143a 40%, #000 100%);
+ color:white;
+
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:flex-start;
+
+ padding-top:60px;
+ padding-bottom:60px;
+ padding-left:20px;
+ padding-right:20px;
+
+ position:relative;
+
+ min-height:100vh;
+
+ overflow-x:hidden;
+ overflow-y:auto;
+
+ text-align:center;
+}
+ 
+#final.active{
+ display:flex;
+}
+.moon{
+ position:absolute;
+
+ top:40px;
+ right:40px;
+
+ width:140px;
+ height:140px;
+
+ border-radius:50%;
+
+ background:
+  radial-gradient(circle at 30% 30%, #d0d0d0 8px, transparent 9px),
+  radial-gradient(circle at 65% 25%, #c8c8c8 6px, transparent 7px),
+  radial-gradient(circle at 55% 55%, #bfbfbf 12px, transparent 13px),
+  radial-gradient(circle at 35% 65%, #cfcfcf 7px, transparent 8px),
+  radial-gradient(circle at 75% 70%, #b5b5b5 9px, transparent 10px),
+  radial-gradient(circle at 50% 40%, #d9d9d9 5px, transparent 6px),
+  radial-gradient(circle at center, #f4f4f4 60%, #cfcfcf 85%, #a8a8a8 100%);
+
+ box-shadow:
+  0 0 40px rgba(255,255,255,0.9),
+  0 0 100px rgba(255,255,255,0.6),
+  inset -20px -20px 40px rgba(0,0,0,0.35),
+  inset 10px 10px 25px rgba(255,255,255,0.5);
+
+ z-index:5;
+}
+
+
+.star{
+ position:absolute;
+ background:white;
+ border-radius:50%;
+ animation:
+ twinkle 3s infinite ease-in-out,
+ moveStar linear infinite;
+}
+
+@keyframes moveStar{
+ from{
+  transform:translateY(0px);
+ }
+ to{
+  transform:translateY(40px);
+ }
+}
+.comet{
+ position:absolute;
+ width:3px;
+ height:3px;
+ background:white;
+ border-radius:50%;
+ box-shadow:0 0 10px white, 0 0 20px white;
+ animation:cometFall linear infinite;
+}
+
+@keyframes cometFall{
+ from{
+  transform:translate(0,0);
+  opacity:1;
+ }
+ to{
+  transform:translate(-300px,300px);
+  opacity:0;
+ }
+}
+
+#typeText{
+
+ position:relative;
+ z-index:10;
+
+ margin-top:180px;
+
+ max-width:600px;
+ width:90%;
+
+ text-align:center;
+
+ line-height:1.8;
+ white-space:pre-wrap;
+
+ font-size:18px;
+
+ color:#ffffff;
+
+ text-shadow:
+ 0 0 10px rgba(255,255,255,.4),
+ 0 0 20px rgba(255,255,255,.2);
+
+}
+
+@keyframes fadeIn{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+ }
+ /* corazones laterales */
+.sideHearts{
+ position:fixed;
+ top:0;
+ bottom:0;
+ width:70px;
+ pointer-events:none;
+ z-index:0;
+}
+
+#heartsLeft{left:10px;}
+#heartsRight{right:10px;}
+
+.sideHearts span{
+ position:absolute;
+ color:#ff69b4;
+ opacity:0.5;
+ animation:floatSide linear infinite;
+}
+
+@keyframes floatSide{
+ from{
+  transform:translateY(100vh);
+  opacity:0;
+ }
+ 20%{opacity:0.6}
+ to{
+  transform:translateY(-10vh);
+  opacity:0;
+ }
+}
+@media(max-width:600px){
+
+ .moon{
+  top:20px;
+  right:20px;
+  width:100px;
+  height:100px;
+ }
+
+ #typeText{
+  margin-top:140px;
+  font-size:16px;
+ }
+
+}
+
+</style>
+</head>
+<body>
+ <div id="heartsLeft" class="sideHearts"></div>
+<div id="heartsRight" class="sideHearts"></div>
+
+<div class="screen active" id="step1">
+ <div class="card">
+  <h1>¡𝐹𝑒𝑙𝑖𝑧 Aniversario Mixi!❤️</h1>
+  <img src="https://public.youware.com/users-website-assets/prod/dc0b63c4-fad2-4b40-a3f7-ccccc84fa74d/44f8e4f08a2342bea993471a3209bf2b.gif">
+  <button onclick="nextStep()">Siguiente</button>
+ </div>
+</div>
+
+<div class="screen" id="step2">
+ <div class="card">
+  <h2>𝑁𝑢𝑒𝑠𝑡𝑟𝑜𝑠 𝑟𝑒𝑐𝑢𝑒𝑟𝑑𝑖𝑡𝑜𝑠 📸</h2>
+  <div class="memories">
+   <div class="memory"><img src="https://i.postimg.cc/t4VY2BB8/IMG-20260531-005055-377.jpg"></div>
+   <div class="memory"><img src="https://i.postimg.cc/Xvb7x4GJ/IMG-20260611-025456-256.jpg"></div>
+   <div class="memory"><img src="https://i.postimg.cc/x1K9XhxQ/IMG-20260609-202423-962.jpg"></div>
+   <div class="memory"><img src="https://i.postimg.cc/WzBP3w0F/IMG-20260527-224046-974.jpg"></div>
+  </div>
+  <button onclick="nextStep()">Siguiente</button>
+ </div>
+</div>
+
+<div class="screen" id="step3">
+ <div class="card">
+  <h2>𝑈𝑛𝑎 𝑐𝑎𝑛𝑐𝑖ó𝑛 𝑠𝑜𝑙𝑜 𝑝𝑎𝑟𝑎 𝑣𝑜𝑠 🎵</h2>
+  <p>𝑯𝒐𝒚 𝒒𝒖𝒊𝒆𝒓𝒐 𝒅𝒆𝒅𝒊𝒄𝒂𝒓𝒕𝒆 "𝑴𝒚 𝑲𝒊𝒏𝒅 𝒐𝒇 𝑾𝒐𝒎𝒂𝒏" ❤️
+
+𝑵𝒐 𝒔𝒆 𝒕𝒓𝒂𝒕𝒂 𝒔𝒐𝒍𝒐 𝒅𝒆 𝒖𝒏𝒂 𝒄𝒂𝒏𝒄𝒊ó𝒏, 𝒔𝒊𝒏𝒐 𝒅𝒆 𝒍𝒐 𝒒𝒖𝒆 𝒎𝒆 𝒉𝒂𝒄𝒆 𝒑𝒆𝒏𝒔𝒂𝒓 𝒄𝒂𝒅𝒂 𝒗𝒆𝒛 𝒒𝒖𝒆 𝒍𝒂 𝒆𝒔𝒄𝒖𝒄𝒉𝒐. 𝑴𝒆 𝒉𝒂𝒄𝒆 𝒑𝒆𝒏𝒔𝒂𝒓 𝒆𝒏 𝒕𝒊, 𝒆𝒏 𝒍𝒐 𝒇𝒆𝒍𝒊𝒛 𝒒𝒖𝒆 𝒎𝒆 𝒉𝒂𝒄𝒆𝒔, 𝒆𝒏 𝒍𝒂𝒔 𝒗𝒆𝒄𝒆𝒔 𝒒𝒖𝒆 𝒎𝒆 𝒔𝒂𝒄𝒂𝒔 𝒖𝒏𝒂 𝒔𝒐𝒏𝒓𝒊𝒔𝒂 𝒔𝒊𝒏 𝒔𝒊𝒒𝒖𝒊𝒆𝒓𝒂 𝒊𝒏𝒕𝒆𝒏𝒕𝒂𝒓𝒍𝒐 𝒚 𝒆𝒏 𝒍𝒐 𝒆𝒔𝒑𝒆𝒄𝒊𝒂𝒍 𝒒𝒖𝒆 𝒆𝒓𝒆𝒔 𝒑𝒂𝒓𝒂 𝒎í.
+
+𝑴𝒆 𝒈𝒖𝒔𝒕𝒂𝒏 𝒕𝒖𝒔 𝒄𝒂𝒓𝒕𝒊𝒕𝒂𝒔, 𝒕𝒖𝒔 𝒅𝒆𝒕𝒂𝒍𝒍𝒆𝒔, 𝒕𝒖 𝒇𝒐𝒓𝒎𝒂 𝒅𝒆 𝒔𝒆𝒓 𝒚 𝒆𝒔𝒂 𝒎𝒂𝒏𝒆𝒓𝒂 𝒒𝒖𝒆 𝒕𝒊𝒆𝒏𝒆𝒔 𝒅𝒆 𝒉𝒂𝒄𝒆𝒓 𝒒𝒖𝒆 𝒕𝒐𝒅𝒐 𝒔𝒆 𝒔𝒊𝒆𝒏𝒕𝒂 𝒎á𝒔 𝒍𝒊𝒏𝒅𝒐 𝒄𝒖𝒂𝒏𝒅𝒐 𝒆𝒔𝒕á𝒔 𝒕ú. 𝑯𝒂𝒚 𝒂𝒍𝒈𝒐 𝒆𝒏 𝒕𝒊 𝒒𝒖𝒆 𝒎𝒆 𝒉𝒂𝒄𝒆 𝒒𝒖𝒆𝒓𝒆𝒓 𝒒𝒖𝒆𝒅𝒂𝒓𝒎𝒆, 𝒒𝒖𝒆 𝒎𝒆 𝒉𝒂𝒄𝒆 𝒔𝒆𝒏𝒕𝒊𝒓 𝒄ó𝒎𝒐𝒅𝒐 𝒚 𝒒𝒖𝒆 𝒎𝒆 𝒉𝒂𝒄𝒆 𝒑𝒆𝒏𝒔𝒂𝒓 𝒒𝒖𝒆 𝒕𝒆𝒏𝒆𝒓𝒕𝒆 𝒆𝒏 𝒎𝒊 𝒗𝒊𝒅𝒂 𝒆𝒔 𝒖𝒏𝒂 𝒅𝒆 𝒍𝒂𝒔 𝒎𝒆𝒋𝒐𝒓𝒆𝒔 𝒄𝒐𝒔𝒂𝒔 𝒒𝒖𝒆 𝒎𝒆 𝒉𝒂 𝒑𝒂𝒔𝒂𝒅𝒐.
+
+𝑵𝒐 𝒔é 𝒔𝒊 𝒍𝒂 𝒄𝒂𝒏𝒄𝒊ó𝒏 𝒑𝒐𝒅𝒓í𝒂 𝒅𝒆𝒔𝒄𝒓𝒊𝒃𝒊𝒓 𝒕𝒐𝒅𝒐 𝒍𝒐 𝒒𝒖𝒆 𝒔𝒊𝒆𝒏𝒕𝒐, 𝒑𝒆𝒓𝒐 𝒔í 𝒔é 𝒒𝒖𝒆 𝒄𝒂𝒅𝒂 𝒗𝒆𝒛 𝒒𝒖𝒆 𝒍𝒂 𝒆𝒔𝒄𝒖𝒄𝒉𝒐 𝒏𝒐 𝒑𝒖𝒆𝒅𝒐 𝒆𝒗𝒊𝒕𝒂𝒓 𝒑𝒆𝒏𝒔𝒂𝒓 𝒆𝒏 𝒕𝒊.
+
+𝑷𝒐𝒓𝒒𝒖𝒆 𝒆𝒓𝒆𝒔 𝒎𝒊 𝒕𝒊𝒑𝒐 𝒅𝒆 𝒎𝒖𝒋𝒆𝒓. ❤️
+
+𝑌 𝑝𝑜𝑟𝑞𝑢𝑒, 𝑠𝑖𝑚𝑝𝑙𝑒𝑚𝑒𝑛𝑡𝑒… 𝑒𝑟𝑒𝑠 𝑚𝑖 𝑡𝑖𝑝𝑜 𝑑𝑒 chica. ❤️"</p>
+  <iframe style="margin-top:15px;border-radius:16px" width="100%" height="200" src="https://www.youtube.com/embed/_R3B2Xr8kwQ" allowfullscreen></iframe>
+  <button onclick="window.open('https://youtu.be/_R3B2Xr8kwQ','_blank')">Abrir canción 💗</button>
+  <button onclick="nextStep()">Siguiente</button>
+ </div>
+</div>
+
+<div class="screen" id="step4">
+ <div class="card">
+  <h2>𝑇𝑒 𝑒𝑠𝑐𝑟𝑖𝑏í 𝑢𝑛𝑎 𝑐𝑎𝑟𝑡𝑎... 💌</h2>
+  <img src="https://public.youware.com/users-website-assets/prod/dc0b63c4-fad2-4b40-a3f7-ccccc84fa74d/407167ae33bc48c38cfa54a5833a8fa7.gif">
+  <button onclick="nextStep()">Siguiente</button>
+ </div>
+</div>
+
+<div class="screen" id="step5">
+ <div class="card">
+  <h2>¿𝑄𝑢𝑖𝑒𝑟𝑒𝑠 𝑎𝑏𝑟𝑖𝑟𝑙𝑎? 👀</h2>
+  <img src="https://public.youware.com/users-website-assets/prod/dc0b63c4-fad2-4b40-a3f7-ccccc84fa74d/282a71b095b04d2188dfe8c664a1ae44.gif">
+  <button onclick="nextStep()">SÍ</button>
+  <button class="gray" id="noBtn">NO</button>
+ </div>
+</div>
+
+<div class="screen" id="step6">
+ <div class="card">
+  <h2>𝑃𝑎𝑟𝑎 Mixi ❤️</h2>
+  <p style="text-align:left">
+   𝑀𝑖 𝑞𝑢𝑒𝑟𝑖𝑑𝑎 𝑴𝒊𝒙𝒊:<br><br>
+𝑭𝒆𝒍𝒊𝒛 𝒂𝒏𝒊𝒗𝒆𝒓𝒔𝒂𝒓𝒊𝒐, 𝒎𝒊 𝒂𝒎𝒐𝒓 ❤️
+
+𝑯𝒐𝒚 𝒒𝒖𝒊𝒆𝒓𝒐 𝒓𝒆𝒄𝒐𝒓𝒅𝒂𝒓𝒕𝒆 𝒍𝒐 𝒊𝒎𝒑𝒐𝒓𝒕𝒂𝒏𝒕𝒆 𝒒𝒖𝒆 𝒆𝒓𝒆𝒔 𝒑𝒂𝒓𝒂 𝒎í. 𝑨𝒖𝒏𝒒𝒖𝒆 𝒏𝒖𝒆𝒔𝒕𝒓𝒂 𝒓𝒆𝒍𝒂𝒄𝒊ó𝒏 𝒔𝒆𝒂 𝒂 𝒅𝒊𝒔𝒕𝒂𝒏𝒄𝒊𝒂, 𝒄𝒂𝒅𝒂 𝒍𝒍𝒂𝒎𝒂𝒅𝒂, 𝒄𝒂𝒅𝒂 𝒎𝒆𝒏𝒔𝒂𝒋𝒆 𝒚 𝒄𝒂𝒅𝒂 𝒎𝒐𝒎𝒆𝒏𝒕𝒐 𝒒𝒖𝒆 𝒄𝒐𝒎𝒑𝒂𝒓𝒕𝒊𝒎𝒐𝒔 𝒉𝒂 𝒔𝒊𝒈𝒏𝒊𝒇𝒊𝒄𝒂𝒅𝒐 𝒎𝒖𝒄𝒉í𝒔𝒊𝒎𝒐 𝒑𝒂𝒓𝒂 𝒎í. 𝑵𝒖𝒏𝒄𝒂 𝒊𝒎𝒂𝒈𝒊𝒏é 𝒒𝒖𝒆 𝒂𝒍𝒈𝒖𝒊𝒆𝒏 𝒑𝒖𝒅𝒊𝒆𝒓𝒂 𝒉𝒂𝒄𝒆𝒓𝒎𝒆 𝒔𝒆𝒏𝒕𝒊𝒓 𝒕𝒂𝒏 𝒇𝒆𝒍𝒊𝒛 𝒔𝒐𝒍𝒐 𝒄𝒐𝒏 𝒖𝒏𝒂 𝒏𝒐𝒕𝒊𝒇𝒊𝒄𝒂𝒄𝒊ó𝒏, 𝒖𝒏𝒂 𝒍𝒍𝒂𝒎𝒂𝒅𝒂 𝒐 𝒖𝒏𝒂𝒔 𝒔𝒊𝒎𝒑𝒍𝒆𝒔 𝒑𝒂𝒍𝒂𝒃𝒓𝒂𝒔.
+
+𝑴𝒆 𝒆𝒏𝒄𝒂𝒏𝒕𝒂 𝒑𝒂𝒔𝒂𝒓 𝒕𝒊𝒆𝒎𝒑𝒐 𝒄𝒐𝒏𝒕𝒊𝒈𝒐, 𝒆𝒔𝒄𝒖𝒄𝒉𝒂𝒓 𝒕𝒖 𝒗𝒐𝒛, 𝒉𝒂𝒃𝒍𝒂𝒓 𝒅𝒆 𝒄𝒖𝒂𝒍𝒒𝒖𝒊𝒆𝒓 𝒄𝒐𝒔𝒂 𝒚 𝒔𝒂𝒃𝒆𝒓 𝒒𝒖𝒆 𝒔𝒊𝒆𝒎𝒑𝒓𝒆 𝒆𝒔𝒕á𝒔 𝒂𝒉í. 𝑮𝒓𝒂𝒄𝒊𝒂𝒔 𝒑𝒐𝒓 𝒕𝒐𝒅𝒐𝒔 𝒍𝒐𝒔 𝒎𝒐𝒎𝒆𝒏𝒕𝒐𝒔 𝒒𝒖𝒆 𝒉𝒆𝒎𝒐𝒔 𝒗𝒊𝒗𝒊𝒅𝒐 𝒋𝒖𝒏𝒕𝒐𝒔, 𝒑𝒐𝒓 𝒍𝒂𝒔 𝒓𝒊𝒔𝒂𝒔, 𝒑𝒐𝒓 𝒆𝒍 𝒄𝒂𝒓𝒊ñ𝒐 𝒒𝒖𝒆 𝒎𝒆 𝒅𝒂𝒔 𝒚 𝒑𝒐𝒓 𝒉𝒂𝒄𝒆𝒓 𝒒𝒖𝒆 𝒎𝒊𝒔 𝒅í𝒂𝒔 𝒔𝒆𝒂𝒏 𝒎𝒆𝒋𝒐𝒓𝒆𝒔.
+
+𝑸𝒖𝒊𝒆𝒓𝒐 𝒒𝒖𝒆 𝒏𝒖𝒏𝒄𝒂 𝒐𝒍𝒗𝒊𝒅𝒆𝒔 𝒍𝒐 𝒎𝒖𝒄𝒉𝒐 𝒒𝒖𝒆 𝒕𝒆 𝒒𝒖𝒊𝒆𝒓𝒐. 𝑬𝒓𝒆𝒔 𝒖𝒏𝒂 𝒑𝒆𝒓𝒔𝒐𝒏𝒂 𝒎𝒖𝒚 𝒆𝒔𝒑𝒆𝒄𝒊𝒂𝒍 𝒑𝒂𝒓𝒂 𝒎í 𝒚 𝒄𝒂𝒅𝒂 𝒅í𝒂 𝒎𝒆 𝒈𝒖𝒔𝒕𝒂𝒔 𝒎á𝒔. 𝑨𝒑𝒓𝒆𝒄𝒊𝒐 𝒄𝒂𝒅𝒂 𝒔𝒆𝒈𝒖𝒏𝒅𝒐 𝒒𝒖𝒆 𝒄𝒐𝒎𝒑𝒂𝒓𝒕𝒊𝒎𝒐𝒔, 𝒑𝒐𝒓𝒒𝒖𝒆 𝒄𝒐𝒏𝒕𝒊𝒈𝒐 𝒊𝒏𝒄𝒍𝒖𝒔𝒐 𝒍𝒐𝒔 𝒎𝒐𝒎𝒆𝒏𝒕𝒐𝒔 𝒎á𝒔 𝒔𝒊𝒎𝒑𝒍𝒆𝒔 𝒔𝒆 𝒗𝒖𝒆𝒍𝒗𝒆𝒏 𝒆𝒔𝒑𝒆𝒄𝒊𝒂𝒍𝒆𝒔.
+
+𝑻𝒂𝒎𝒃𝒊é𝒏 𝒒𝒖𝒊𝒆𝒓𝒐 𝒅𝒆𝒄𝒊𝒓𝒕𝒆 𝒒𝒖𝒆 𝒂𝒎𝒐 𝒍𝒂𝒔 𝒄𝒂𝒓𝒕𝒊𝒕𝒂𝒔 𝒒𝒖𝒆 𝒎𝒆 𝒉𝒂𝒄𝒆𝒔. 𝑪𝒂𝒅𝒂 𝒖𝒏𝒂 𝒕𝒊𝒆𝒏𝒆 𝒂𝒍𝒈𝒐 𝒆𝒔𝒑𝒆𝒄𝒊𝒂𝒍 𝒒𝒖𝒆 𝒎𝒆 𝒔𝒂𝒄𝒂 𝒖𝒏𝒂 𝒔𝒐𝒏𝒓𝒊𝒔𝒂. 𝑴𝒆 𝒈𝒖𝒔𝒕𝒂 𝒍𝒆𝒆𝒓𝒍𝒂𝒔 𝒚 𝒔𝒂𝒃𝒆𝒓 𝒒𝒖𝒆 𝒄𝒂𝒅𝒂 𝒑𝒂𝒍𝒂𝒃𝒓𝒂 𝒗𝒊𝒆𝒏𝒆 𝒅𝒆 𝒕𝒊. 𝑺𝒐𝒏 𝒅𝒆 𝒆𝒔𝒂𝒔 𝒄𝒐𝒔𝒂𝒔 𝒒𝒖𝒆 𝒈𝒖𝒂𝒓𝒅𝒐 𝒄𝒐𝒏 𝒎𝒖𝒄𝒉𝒐 𝒄𝒂𝒓𝒊ñ𝒐, 𝒑𝒐𝒓𝒒𝒖𝒆 𝒎𝒆 𝒉𝒂𝒄𝒆𝒏 𝒔𝒆𝒏𝒕𝒊𝒓 𝒒𝒖𝒆𝒓𝒊𝒅𝒐 𝒚 𝒎𝒆 𝒓𝒆𝒄𝒖𝒆𝒓𝒅𝒂𝒏 𝒍𝒐 𝒂𝒇𝒐𝒓𝒕𝒖𝒏𝒂𝒅𝒐 𝒒𝒖𝒆 𝒔𝒐𝒚 𝒅𝒆 𝒕𝒆𝒏𝒆𝒓𝒕𝒆 𝒆𝒏 𝒎𝒊 𝒗𝒊𝒅𝒂. ❤️
+
+𝑮𝒓𝒂𝒄𝒊𝒂𝒔 𝒑𝒐𝒓 𝒕𝒖 𝒑𝒂𝒄𝒊𝒆𝒏𝒄𝒊𝒂, 𝒑𝒐𝒓 𝒕𝒖 𝒄𝒐𝒎𝒑𝒂ñí𝒂 𝒚 𝒑𝒐𝒓 𝒕𝒐𝒅𝒐 𝒆𝒍 𝒂𝒎𝒐𝒓 𝒒𝒖𝒆 𝒎𝒆 𝒃𝒓𝒊𝒏𝒅𝒂𝒔. 𝑬𝒔𝒑𝒆𝒓𝒐 𝒒𝒖𝒆 𝒑𝒐𝒅𝒂𝒎𝒐𝒔 𝒔𝒆𝒈𝒖𝒊𝒓 𝒄𝒓𝒆𝒄𝒊𝒆𝒏𝒅𝒐 𝒋𝒖𝒏𝒕𝒐𝒔, 𝒄𝒓𝒆𝒂𝒏𝒅𝒐 𝒓𝒆𝒄𝒖𝒆𝒓𝒅𝒐𝒔 𝒉𝒆𝒓𝒎𝒐𝒔𝒐𝒔 𝒚 𝒂𝒄𝒖𝒎𝒖𝒍𝒂𝒏𝒅𝒐 𝒎𝒐𝒎𝒆𝒏𝒕𝒐𝒔 𝒒𝒖𝒆 𝒏𝒖𝒏𝒄𝒂 𝒗𝒂𝒎𝒐𝒔 𝒂 𝒐𝒍𝒗𝒊𝒅𝒂𝒓.
+
+𝑻𝒆 𝒒𝒖𝒊𝒆𝒓𝒐 𝒎𝒖𝒄𝒉í𝒔𝒊𝒎𝒐, 𝑴𝒊𝒙𝒊. ❤️ 𝑬𝒓𝒆𝒔 𝒖𝒏𝒂 𝒅𝒆 𝒍𝒂𝒔 𝒎𝒆𝒋𝒐𝒓𝒆𝒔 𝒄𝒐𝒔𝒂𝒔 𝒒𝒖𝒆 𝒎𝒆 𝒉𝒂𝒏 𝒑𝒂𝒔𝒂𝒅𝒐 𝒚 𝒎𝒆 𝒔𝒊𝒆𝒏𝒕𝒐 𝒎𝒖𝒚 𝒂𝒇𝒐𝒓𝒕𝒖𝒏𝒂𝒅𝒐 𝒅𝒆 𝒕𝒆𝒏𝒆𝒓𝒕𝒆 𝒆𝒏 𝒎𝒊 𝒗𝒊𝒅𝒂.
+
+𝑭𝒆𝒍𝒊𝒛 𝒂𝒏𝒊𝒗𝒆𝒓𝒔𝒂𝒓𝒊𝒐, 𝒎𝒊 𝒑𝒓𝒊𝒏𝒄𝒆𝒔𝒂. 𝑸𝒖𝒆 𝒆𝒔𝒕𝒆 𝒔𝒆𝒂 𝒔𝒐𝒍𝒐 𝒖𝒏𝒐 𝒅𝒆 𝒎𝒖𝒄𝒉𝒐𝒔 𝒎á𝒔 𝒒𝒖𝒆 𝒄𝒆𝒍𝒆𝒃𝒓𝒂𝒓𝒆𝒎𝒐𝒔 𝒋𝒖𝒏𝒕𝒐𝒔. 💕✨
+
+ </p>
+  <button onclick="nextStep()">Siguiente</button>
+ </div>
+</div>
+
+<!-- FINAL -->
+<div class="screen" id="final">
+<div class="moon"></div>
+<div id="typeText"></div>
+
+<audio id="finalAudio" preload="auto" loop>
+<source src="nash.mp3" type="audio/mpeg">
+</audio>
+</div>
+ 
+<script>
+let current=1;
+function nextStep(){
+document.getElementById("step"+current)?.classList.remove("active");
+current++;
+if(current<=6){
+document.getElementById("step"+current).classList.add("active");
+}else{
+document.getElementById("final").classList.add("active");
+startFinal();
+}}
+
+function startFinal(){
+
+// 🎵 REPRODUCIR AUDIO CON FADE IN
+const audio=document.getElementById("finalAudio");
+audio.volume=0;
+audio.play();
+
+let vol=0;
+const fade=setInterval(()=>{
+if(vol<0.7){
+vol+=0.02;
+audio.volume=vol;
+}else{
+clearInterval(fade);
+}
+},120);
+
+// ✨ estrellas
+for(let i=0;i<80;i++){
+const star=document.createElement("div");
+star.className="star";
+star.style.width=Math.random()*3+1+"px";
+star.style.height=star.style.width;
+star.style.left=Math.random()*100+"vw";
+star.style.top=Math.random()*100+"vh";
+document.getElementById("final").appendChild(star);
+}
+// ☄️ cometas
+for(let i=0;i<8;i++){
+
+ const comet=document.createElement("div");
+
+ comet.className="comet";
+
+ comet.style.left=Math.random()*100+"vw";
+
+ comet.style.top=Math.random()*50+"vh";
+
+ comet.style.animationDuration=(Math.random()*3+3)+"s";
+
+ comet.style.animationDelay=(Math.random()*5)+"s";
+
+ document.getElementById("final").appendChild(comet);
+}
+
+// ✍️ texto animado
+const text=`𝑌 𝑠𝑖 𝑡𝑢𝑣𝑖𝑒𝑟𝑎 𝑙𝑎 𝑝𝑜𝑠𝑖𝑏𝑖𝑙𝑖𝑑𝑎𝑑 𝑑𝑒 𝑣𝑜𝑙𝑣𝑒𝑟 𝑎 𝑒𝑛𝑎𝑚𝑜𝑟𝑎𝑟𝑚𝑒 𝑑𝑒 𝑡𝑖 𝑐𝑜𝑚𝑜 𝑎𝑞𝑢𝑒𝑙𝑙𝑎 𝑝𝑟𝑖𝑚𝑒𝑟𝑎 𝑣𝑒𝑧,𝑙𝑜 ℎ𝑎𝑟í𝑎 𝑠𝑖𝑛 𝑝𝑒𝑛𝑠𝑎𝑟𝑙𝑜 𝑑𝑜𝑠 𝑣𝑒𝑐𝑒𝑠, 𝑙𝑜 ℎ𝑎𝑟í𝑎 𝑐𝑜𝑛 𝑙𝑎 𝑚𝑖𝑠𝑚𝑎
+𝑐𝑒𝑟𝑡𝑒𝑧𝑎 𝑑𝑒 𝑞𝑢𝑒 𝑡ú 𝑒𝑟𝑎𝑠 𝑚𝑖 𝑑𝑒𝑠𝑡𝑖𝑛𝑜, 𝑝𝑜𝑟𝑞𝑢𝑒 ℎ𝑎𝑦 𝑐𝑜𝑠𝑎𝑠 𝑒𝑛 𝑙𝑎 𝑣𝑖𝑑𝑎 𝑞𝑢𝑒 𝑛𝑜 𝑠𝑒 𝑒𝑥𝑝𝑙𝑖𝑐𝑎𝑛,
+𝑠𝑜𝑙𝑜 𝑠𝑒 𝑠𝑖𝑒𝑛𝑡𝑒𝑛,
+𝑦 𝑙𝑜 𝑛𝑢𝑒𝑠𝑡𝑟𝑜 𝑓𝑢𝑒 𝑒𝑠𝑜,
+𝑢𝑛 𝑖𝑚𝑝𝑢𝑙𝑠𝑜 𝑑𝑒𝑙 𝑎𝑙𝑚𝑎,
+𝑢𝑛𝑎 𝑐𝑎𝑠𝑢𝑎𝑙𝑖𝑑𝑎𝑑 𝑣𝑒𝑠𝑡𝑖𝑑𝑎 𝑑𝑒 𝑒𝑡𝑒𝑟𝑛𝑖𝑑𝑎𝑑.
+𝐶𝑎𝑑𝑎 𝑟𝑒𝑐𝑢𝑒𝑟𝑑𝑜 𝑡𝑢𝑦𝑜 𝑒𝑠 𝑐𝑜𝑚𝑜 𝑢𝑛𝑎 𝑐ℎ𝑖𝑠𝑝𝑎
+𝑞𝑢𝑒 𝑚𝑒 𝑟𝑒𝑐𝑢𝑒𝑟𝑑𝑎 𝑞𝑢𝑖é𝑛 𝑒𝑟𝑎 𝑎𝑛𝑡𝑒𝑠 𝑑𝑒 𝑝𝑒𝑟𝑑𝑒𝑟𝑚𝑒.`;
+
+let i=0;
+function type(){
+if(i<text.length){
+document.getElementById("typeText").innerHTML+=text.charAt(i);
+i++;
+setTimeout(type,40);
+}}
+setTimeout(type,2000);
+}
+ function crearCorazones(id,cantidad){
+
+ const container=document.getElementById(id);
+
+ for(let i=0;i<cantidad;i++){
+
+  const heart=document.createElement("span");
+
+  heart.innerHTML="💗";
+
+  heart.style.left=Math.random()*50+"px";
+
+  heart.style.fontSize=(Math.random()*12+16)+"px";
+
+  heart.style.animationDuration=(Math.random()*6+6)+"s";
+
+  heart.style.animationDelay=Math.random()*5+"s";
+
+  container.appendChild(heart);
+ }
+
+}
+
+crearCorazones("heartsLeft",12);
+crearCorazones("heartsRight",12);
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseenter", function(){
+
+ const x = Math.random() * 60 - 30;
+ const y = Math.random() * 40 - 20;
+
+ noBtn.style.transition = "0.2s ease";
+ noBtn.style.transform = `translate(${x}px, ${y}px)`;
+
+});
+
